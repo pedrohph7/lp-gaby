@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Gaby AI — a especialista em planejamento de tráfego pago criada pelo PH. Do briefing à estratégia, com clareza: conversa guiada, diagnóstico, hipóteses e briefing em mãos." />
+    <link rel="icon" href="data:," />
+    <title>Gaby AI — Do briefing à estratégia. Com clareza.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0b0714;
+        --bg-2:#120a20;
+        --panel:#180f2a;
+        --panel-2:#1e1233;
+        --line:rgba(201,167,235,.16);
+        --line-strong:rgba(201,167,235,.32);
+        --text:#f6f0fd;
+        --muted:#bcabcf;
+        --muted-2:#8f7fa8;
+        --lilac:#c9a7eb;
+        --violet:#9d6bf5;
+        --pink:#f270ab;
+        --rose:#fb8fab;
+        --grad:linear-gradient(92deg,#b18cff 0%,#e563a8 55%,#fb8fab 100%);
+        --grad-soft:linear-gradient(135deg,rgba(157,107,245,.20),rgba(242,112,171,.14));
+        --radius:22px;
+        --font-d:"Sora",system-ui,sans-serif;
+        --font-b:"Manrope",system-ui,sans-serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--text);
+        font-family:var(--font-b);font-size:17px;line-height:1.6;
+        -webkit-font-smoothing:antialiased;overflow-x:hidden;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      body::before{
+        content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+        background:
+          radial-gradient(900px 520px at 85% -5%,rgba(157,107,245,.16),transparent 60%),
+          radial-gradient(760px 480px at -10% 30%,rgba(242,112,171,.08),transparent 60%),
+          radial-gradient(900px 600px at 50% 115%,rgba(157,107,245,.10),transparent 60%);
+      }
+      main,header.site,footer.site{position:relative;z-index:1}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+      h1,h2,h3{font-family:var(--font-d);line-height:1.08;margin:0;letter-spacing:-.02em}
+      p{margin:0}
+      a{color:inherit}
+      button{font-family:inherit;cursor:pointer}
+      :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+      .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .kicker{
+        font-family:var(--font-d);font-size:.72rem;font-weight:600;letter-spacing:.22em;
+        text-transform:uppercase;color:var(--lilac);display:flex;align-items:center;gap:10px;
+      }
+      .kicker::before{content:"";width:26px;height:1px;background:var(--grad)}
+      .btn{
+        display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;
+        font-family:var(--font-d);font-weight:600;font-size:.98rem;text-decoration:none;
+        padding:15px 26px;min-height:52px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+      }
+      .btn svg{width:18px;height:18px;flex:none}
+      .btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 34px -12px rgba(242,112,171,.55)}
+      .btn-grad:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(242,112,171,.65)}
+      .btn-ghost{background:rgba(201,167,235,.06);color:var(--text);border:1px solid var(--line-strong)}
+      .btn-ghost:hover{background:rgba(201,167,235,.12);transform:translateY(-2px)}
+      .btn-wa{background:#22c064;color:#04160b;box-shadow:0 12px 34px -14px rgba(34,192,100,.7)}
+      .btn-wa:hover{transform:translateY(-2px)}
+      .note{font-size:.85rem;color:var(--muted-2)}
+      .reveal{transform:translateY(22px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+      .reveal.in{transform:none}
+
+      /* ---------- nav ---------- */
+      header.site{
+        position:sticky;top:0;z-index:50;
+        background:rgba(11,7,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:8px 0}
+      .nav .btn{white-space:nowrap}
+      .cta-short{display:none}
+      @media(max-width:640px){.cta-full{display:none}.cta-short{display:inline}}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--font-d);font-weight:700;font-size:1.22rem}
+      .brand .g-mark{
+        width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;
+        font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:1.25rem;color:#fff;line-height:1;
+        box-shadow:0 8px 22px -8px rgba(242,112,171,.7);
+      }
+      .brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .nav-links{display:flex;gap:30px}
+      .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:600;padding:10px 2px}
+      .nav-links a:hover{color:var(--text)}
+      .nav .btn{padding:11px 20px;min-height:44px;font-size:.9rem}
+      @media(max-width:760px){.nav-links{display:none}}
+
+      /* ---------- hero ---------- */
+      .hero{padding:72px 0 30px}
+      .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+      .hero h1{font-size:clamp(2.7rem,5.6vw,4.4rem);font-weight:800;margin:20px 0 22px}
+      .hero .lead{font-size:1.13rem;color:var(--muted);max-width:34rem}
+      .hero .lead strong{color:var(--text);font-weight:700}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 16px}
+      .hero-proof{display:flex;align-items:center;gap:9px;color:var(--muted-2);font-size:.88rem}
+      .hero-proof svg{width:16px;height:16px;color:#4ade80;flex:none}
+      @media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:46px}}
+
+      .orb-panel{
+        position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;
+        background:linear-gradient(160deg,#1d1132 0%,#120a20 55%,#170d28 100%);
+        padding:22px 22px 18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
+      }
+      .orb-panel-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .orb-panel-top .tag{font-family:var(--font-d);font-size:.72rem;letter-spacing:.2em;color:var(--muted)}
+      .chip-concept{
+        font-size:.66rem;font-family:var(--font-d);letter-spacing:.14em;color:var(--rose);
+        border:1px solid rgba(251,143,171,.4);border-radius:999px;padding:5px 11px;display:inline-flex;gap:7px;align-items:center;
+      }
+      .chip-concept i{width:6px;height:6px;border-radius:50%;background:var(--pink);display:block}
+      .orb-stage{position:relative;height:330px;margin-top:6px}
+      #orb{position:absolute;inset:0;width:100%;height:100%}
+      .float-card{
+        position:absolute;background:rgba(30,18,51,.82);border:1px solid var(--line-strong);border-radius:14px;
+        padding:11px 14px;backdrop-filter:blur(6px);box-shadow:0 18px 34px -18px rgba(0,0,0,.75);max-width:190px;
+      }
+      .float-card .fc-k{font-family:var(--font-d);font-size:.6rem;letter-spacing:.18em;color:var(--lilac);display:flex;gap:6px;align-items:center;text-transform:uppercase}
+      .float-card .fc-k svg{width:12px;height:12px}
+      .float-card .fc-t{font-family:var(--font-d);font-weight:600;font-size:.92rem;margin-top:4px}
+      .fc-1{top:16px;left:2px;transform:rotate(-5deg)}
+      .fc-2{top:104px;right:0;transform:rotate(4deg)}
+      .fc-3{bottom:8px;left:10px;transform:rotate(-3deg)}
+      .fc-bars{display:flex;gap:5px;margin-top:8px}
+      .fc-bars i{display:block;height:7px;border-radius:4px}
+      .fc-line{display:flex;align-items:center;gap:5px;margin-top:9px}
+      .fc-line i{width:7px;height:7px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line-strong);display:block}
+      .fc-line i.on{background:var(--pink);border-color:var(--pink)}
+      .fc-line b{flex:1;height:2px;background:var(--line-strong);border-radius:2px}
+      @media(max-width:520px){.orb-stage{height:290px}.float-card{max-width:150px;padding:9px 11px}.float-card .fc-t{font-size:.8rem}}
+      .mini-chat{
+        border:1px solid var(--line);border-radius:18px;background:rgba(11,7,20,.55);padding:16px 18px;margin-top:4px;
+      }
+      .mini-chat .mc-k{font-family:var(--font-d);font-size:.62rem;letter-spacing:.18em;color:var(--muted-2);text-transform:uppercase;display:flex;gap:7px;align-items:center}
+      .mini-chat .mc-k svg{width:12px;height:12px;color:var(--pink)}
+      .mini-chat .mc-q{font-family:var(--font-d);font-size:1.06rem;font-weight:600;margin:9px 0 12px}
+      .mc-a{display:flex;gap:11px;align-items:flex-start}
+      .g-avatar{
+        width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;flex:none;
+        font-family:Georgia,serif;font-style:italic;font-weight:700;color:#fff;font-size:1rem;line-height:1;
+      }
+      .mc-a p{font-size:.92rem;color:var(--muted)}
+      .mc-open{
+        margin-top:14px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+        background:rgba(201,167,235,.05);border:1px solid var(--line-strong);color:var(--text);border-radius:12px;
+        padding:13px 16px;font-family:var(--font-d);font-size:.92rem;font-weight:600;min-height:48px;transition:background .2s ease;
+      }
+      .mc-open:hover{background:rgba(201,167,235,.12)}
+      .mc-open svg{width:17px;height:17px}
+      .orb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+      .orb-foot span{font-family:var(--font-d);font-size:.64rem;letter-spacing:.18em;color:var(--muted-2)}
+      .pause-btn{background:none;border:0;color:var(--muted);font-size:.8rem;font-weight:600;padding:10px 6px;min-height:40px}
+      .pause-btn:hover{color:var(--text)}
+
+      /* ---------- marquee ---------- */
+      .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;overflow:hidden;padding:16px 0;background:rgba(201,167,235,.03)}
+      .marquee-track{display:flex;gap:0;width:max-content;animation:marq 30s linear infinite}
+      .marquee span{font-family:var(--font-d);font-weight:600;font-size:1rem;color:var(--muted);display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap}
+      .marquee b{color:var(--pink);font-weight:400}
+      @keyframes marq{to{transform:translateX(-50%)}}
+
+      /* ---------- sections ---------- */
+      section.blk{padding:104px 0 8px}
+      .sec-head{max-width:46rem}
+      .sec-head h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:700;margin:16px 0 16px}
+      .sec-head p{color:var(--muted);font-size:1.06rem}
+      .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+      @media(max-width:900px){.split{grid-template-columns:1fr;gap:30px}section.blk{padding-top:76px}}
+      .big-lines{font-family:var(--font-d);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;line-height:1.16;letter-spacing:-.02em}
+      .big-lines span{display:block}
+      .body-copy{color:var(--muted);font-size:1.05rem;display:grid;gap:16px}
+      .body-copy strong{color:var(--text)}
+      .text-link{display:inline-flex;align-items:center;gap:8px;color:var(--rose);font-family:var(--font-d);font-weight:600;font-size:.95rem;text-decoration:none;padding:8px 0;min-height:40px}
+      .text-link svg{width:16px;height:16px;transition:transform .2s ease}
+      .text-link:hover svg{transform:translateX(4px)}
+
+      /* ---------- story (scroll) ---------- */
+      .story{position:relative}
+      .story-sticky{padding:104px 0 40px}
+      @media(min-width:901px){
+        .story{height:215vh}
+        .story-sticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+      }
+      .story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:8px}
+      @media(max-width:900px){.story-grid{grid-template-columns:1fr}}
+      .story-steps{display:grid;gap:14px;margin-top:30px}
+      .story-steps li{list-style:none;display:flex;align-items:center;gap:14px;color:var(--muted-2);font-family:var(--font-d);font-size:.92rem;font-weight:600;transition:color .3s ease}
+      .story-steps li i{display:block;width:34px;height:2px;background:var(--line-strong);border-radius:2px;transition:background .3s ease,width .3s ease}
+      .story-steps li.on{color:var(--text)}
+      .story-steps li.on i{background:var(--pink);width:52px}
+      .story-steps{padding:0;margin-left:0}
+      .stage{
+        position:relative;border:1px solid var(--line);border-radius:26px;padding:26px;
+        background:linear-gradient(165deg,#1c1130,#100a1e 70%);min-height:480px;overflow:hidden;
+      }
+      .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 80% 0%,rgba(242,112,171,.13),transparent 65%)}
+      .stage-head{display:flex;align-items:center;gap:12px;position:relative}
+      .stage-head .sh-t small{display:block;font-family:var(--font-d);font-size:.6rem;letter-spacing:.2em;color:var(--muted-2)}
+      .stage-head .sh-t b{font-family:var(--font-d);font-size:.98rem}
+      .piece{
+        position:relative;margin-top:18px;border:1px solid var(--line-strong);border-radius:16px;padding:18px 20px;
+        background:linear-gradient(120deg,rgba(157,107,245,.16),rgba(242,112,171,.08));
+        transform:translateY(calc(var(--drop,0px)*(1 - var(--p,1)))) rotate(calc(var(--tilt,0deg)*(1 - var(--p,1))));
+        will-change:transform;
+      }
+      .piece .p-k{font-family:var(--font-d);font-size:.62rem;letter-spacing:.2em;color:var(--rose)}
+      .piece h3{font-size:1.28rem;margin:5px 0 4px}
+      .piece p{color:var(--muted);font-size:.94rem}
+      .piece-result{
+        position:relative;margin-top:18px;border-radius:16px;padding:17px 20px;display:flex;gap:13px;align-items:center;
+        background:linear-gradient(92deg,rgba(242,112,171,.30),rgba(157,107,245,.22));border:1px solid rgba(251,143,171,.45);
+        opacity:clamp(0,calc((var(--p,1) - .8)*6),1);transform:translateY(calc((1 - clamp(0,calc((var(--p,1) - .8)*6),1))*14px));
+      }
+      .piece-result svg{width:20px;height:20px;flex:none}
+      .piece-result small{display:block;font-family:var(--font-d);font-size:.6rem;letter-spacing:.2em;color:#ffd7e6}
+      .piece-result b{font-family:var(--font-d);font-size:1.02rem}
+      .stage-foot{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:var(--font-d);font-size:.64rem;letter-spacing:.18em;color:var(--muted-2)}
+      .stage-bar{height:3px;background:var(--line);border-radius:3px;margin-top:12px;position:relative;overflow:hidden}
+      .stage-bar i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,1));display:block}
+      @media(max-width:900px){.stage{min-height:0}.piece{transform:none}.piece-result{opacity:1;transform:none}.stage-bar i{transform:scaleX(1)}}
+      @media(min-width:901px){
+        .stage{height:648px}
+        .piece{position:absolute;left:26px;right:26px;top:var(--top);margin-top:0}
+        .piece-result{position:absolute;left:26px;right:26px;top:492px;margin-top:0}
+        .stage-bar{position:absolute;left:26px;right:26px;bottom:54px;margin-top:0}
+        .stage-foot{position:absolute;left:26px;right:26px;bottom:26px;margin-top:0}
+      }
+
+      /* ---------- toggle ---------- */
+      .toggle-wrap{display:flex;justify-content:center;margin:36px 0 28px}
+      .toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line-strong);border-radius:999px;padding:5px;gap:4px}
+      .toggle button{
+        border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.94rem;
+        border-radius:999px;padding:12px 24px;min-height:48px;display:inline-flex;align-items:center;gap:8px;transition:all .25s ease;
+      }
+      .toggle button svg{width:15px;height:15px}
+      .toggle button[aria-pressed="true"]{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(242,112,171,.6)}
+      .persp{
+        border:1px solid var(--line);border-radius:26px;padding:42px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;
+        background:linear-gradient(150deg,#1d1132,#110a1f 75%);
+      }
+      @media(max-width:860px){.persp{grid-template-columns:1fr;padding:30px 24px}}
+      .persp .p-k{font-family:var(--font-d);font-size:.64rem;letter-spacing:.22em;color:var(--rose)}
+      .persp blockquote{margin:12px 0 0;font-family:var(--font-d);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+      .persp ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+      .persp li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:1rem;color:var(--muted)}
+      .persp li:last-child{border-bottom:0}
+      .persp li b{font-family:var(--font-d);color:var(--pink);font-size:.8rem;padding-top:4px}
+      .persp li span{color:var(--text)}
+
+      /* ---------- feature panels ---------- */
+      .feat-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:44px}
+      @media(max-width:900px){.feat-grid{grid-template-columns:1fr}}
+      .feat{
+        border:1px solid var(--line);border-radius:26px;padding:38px;position:relative;overflow:hidden;
+        background:linear-gradient(160deg,#221239,#130b22 70%);display:flex;flex-direction:column;gap:14px;
+      }
+      .feat.tall{grid-row:span 2}
+      .feat .f-ico{width:46px;height:46px;border-radius:13px;background:var(--grad-soft);border:1px solid var(--line-strong);display:grid;place-items:center}
+      .feat .f-ico svg{width:22px;height:22px;color:var(--rose)}
+      .feat .f-k{font-family:var(--font-d);font-size:.62rem;letter-spacing:.22em;color:var(--lilac)}
+      .feat h3{font-size:clamp(1.5rem,2.6vw,2.05rem);font-weight:700}
+      .feat p{color:var(--muted);max-width:26rem}
+      .feat .flow-chips{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:auto;padding-top:10px}
+      .flow-chips .fc{border:1px solid var(--line-strong);border-radius:11px;padding:9px 15px;font-family:var(--font-d);font-size:.85rem;font-weight:600;background:rgba(11,7,20,.4)}
+      .flow-chips .arr{color:var(--muted-2)}
+      .mini-stack{display:grid;gap:10px;margin-top:6px}
+      .mini-stack div{
+        display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;
+        padding:12px 16px;background:rgba(11,7,20,.45);font-size:.92rem;font-weight:600;
+      }
+      .mini-stack div i{width:7px;height:7px;border-radius:50%;background:var(--pink);flex:none}
+      .mini-stack div small{font-family:var(--font-d);color:var(--muted-2);font-size:.72rem}
+      .mini-stack .row-l{display:flex;align-items:center;gap:10px}
+      .feat-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:36px}
+      @media(max-width:900px){.feat-wide{flex-direction:column;align-items:flex-start}}
+      .brief-mock{
+        flex:none;width:230px;transform:rotate(5deg);border:1px solid var(--line-strong);border-radius:16px;
+        background:linear-gradient(160deg,#2a1747,#180e2c);padding:22px;box-shadow:0 30px 50px -25px rgba(0,0,0,.8);
+      }
+      .brief-mock small{font-family:var(--font-d);font-size:.58rem;letter-spacing:.2em;color:var(--muted-2)}
+      .brief-mock b{display:block;font-family:var(--font-d);font-size:1.3rem;line-height:1.25;margin:10px 0 16px}
+      .brief-mock i{display:block;height:7px;border-radius:4px;background:rgba(201,167,235,.25);margin-top:8px}
+      .brief-mock .dl{margin-top:16px;font-size:.75rem;color:var(--rose);font-family:var(--font-d);font-weight:600}
+
+      /* ---------- demo chat ---------- */
+      .demo-shell{
+        margin-top:44px;border:1px solid var(--line);border-radius:28px;overflow:hidden;
+        background:linear-gradient(170deg,#1a0f2c,#0e0819 65%);box-shadow:0 50px 90px -50px rgba(0,0,0,.85);
+      }
+      .demo-tabs{display:flex;gap:6px;padding:16px 20px 0;flex-wrap:wrap}
+      .demo-tabs button{
+        border:1px solid transparent;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;
+        font-size:.94rem;padding:11px 18px;border-radius:12px;min-height:46px;display:inline-flex;gap:9px;align-items:center;
+      }
+      .demo-tabs button small{color:var(--muted-2);font-size:.75rem}
+      .demo-tabs button[aria-selected="true"]{background:rgba(201,167,235,.08);border-color:var(--line-strong);color:var(--text)}
+      .demo-grid{display:grid;grid-template-columns:1fr 300px;border-top:1px solid var(--line);margin-top:16px}
+      @media(max-width:900px){.demo-grid{grid-template-columns:1fr}}
+      .chat{padding:24px;display:flex;flex-direction:column;min-height:480px}
+      .chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+      .chat-head .ch-l{display:flex;align-items:center;gap:12px;font-family:var(--font-d);font-weight:700}
+      .chat-head .ch-l small{display:block;font-family:var(--font-b);font-weight:500;color:var(--muted-2);font-size:.78rem}
+      .badge-demo{font-family:var(--font-d);font-size:.62rem;letter-spacing:.16em;color:var(--rose);border:1px solid rgba(251,143,171,.4);padding:5px 11px;border-radius:999px}
+      .msgs{flex:1;display:flex;flex-direction:column;gap:16px;padding:22px 2px;overflow-y:auto;max-height:430px}
+      .msg{max-width:88%;animation:msgIn .45s cubic-bezier(.2,.7,.2,1)}
+      @keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      .msg.user{align-self:flex-end;background:linear-gradient(120deg,rgba(242,112,171,.32),rgba(157,107,245,.25));border:1px solid rgba(251,143,171,.35);border-radius:16px 16px 4px 16px;padding:13px 17px;font-size:.96rem}
+      .msg.gaby{align-self:flex-start;display:flex;gap:11px;max-width:94%}
+      .msg.gaby .bubble{background:rgba(201,167,235,.06);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:13px 17px;font-size:.96rem;color:#eadffb}
+      .msg.gaby .bubble .who{font-family:var(--font-d);font-size:.72rem;font-weight:700;color:var(--rose);letter-spacing:.06em;margin-bottom:4px}
+      .msg.gaby ul{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:6px}
+      .msg.gaby ul li{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+      .msg.gaby ul li svg{width:15px;height:15px;color:#4ade80;flex:none;margin-top:3px}
+      .typing{display:inline-flex;gap:5px;padding:4px 2px}
+      .typing i{width:7px;height:7px;border-radius:50%;background:var(--lilac);animation:tp 1s infinite}
+      .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+      @keyframes tp{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+      .chips{display:flex;flex-wrap:wrap;gap:9px;padding:4px 2px 2px}
+      .chips button{
+        border:1px solid var(--line-strong);background:rgba(157,107,245,.10);color:var(--text);border-radius:999px;
+        padding:11px 18px;font-family:var(--font-d);font-weight:600;font-size:.88rem;min-height:44px;transition:all .2s ease;
+      }
+      .chips button:hover:not(:disabled){background:rgba(242,112,171,.18);border-color:rgba(251,143,171,.5)}
+      .chips button:disabled{opacity:.45;cursor:default}
+      .chat-form{display:flex;gap:10px;margin-top:16px}
+      .chat-form input{
+        flex:1;background:rgba(11,7,20,.6);border:1px solid var(--line-strong);border-radius:13px;color:var(--text);
+        padding:13px 16px;font-family:var(--font-b);font-size:.95rem;min-height:50px;min-width:0;
+      }
+      .chat-form input::placeholder{color:var(--muted-2)}
+      .chat-form button{
+        width:50px;height:50px;flex:none;border:0;border-radius:13px;background:var(--grad);color:#fff;display:grid;place-items:center;
+      }
+      .chat-form button svg{width:19px;height:19px}
+      .brief-card{
+        align-self:stretch;border:1px solid rgba(251,143,171,.45);border-radius:16px;padding:18px 20px;
+        background:linear-gradient(130deg,rgba(242,112,171,.16),rgba(157,107,245,.12));animation:msgIn .5s ease;
+      }
+      .brief-card .b-k{font-family:var(--font-d);font-size:.62rem;letter-spacing:.2em;color:var(--rose)}
+      .brief-card h4{font-family:var(--font-d);margin:7px 0 10px;font-size:1.12rem}
+      .brief-card dl{display:grid;gap:7px;margin:0 0 14px}
+      .brief-card dl div{display:flex;gap:10px;font-size:.9rem}
+      .brief-card dt{color:var(--muted-2);font-family:var(--font-d);font-size:.74rem;letter-spacing:.05em;padding-top:2px;min-width:86px}
+      .brief-card dd{margin:0;color:var(--text)}
+      .brief-actions{display:flex;flex-wrap:wrap;gap:9px}
+      .brief-actions button{
+        border-radius:999px;padding:11px 18px;min-height:44px;font-family:var(--font-d);font-weight:600;font-size:.86rem;
+        display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line-strong);background:rgba(11,7,20,.5);color:var(--text);
+      }
+      .brief-actions button.primary{background:var(--grad);border:0;color:#fff}
+      .brief-actions button svg{width:15px;height:15px}
+      .demo-side{border-left:1px solid var(--line);padding:26px;background:rgba(201,167,235,.04);display:flex;flex-direction:column;gap:14px}
+      @media(max-width:900px){.demo-side{border-left:0;border-top:1px solid var(--line)}}
+      .demo-side .ds-k{font-family:var(--font-d);font-size:.62rem;letter-spacing:.2em;color:var(--lilac)}
+      .demo-side h3{font-size:1.45rem;line-height:1.25}
+      .demo-side p{color:var(--muted);font-size:.95rem}
+      .demo-side .ds-foot{margin-top:auto;display:flex;gap:9px;align-items:center;color:var(--muted);font-size:.85rem}
+      .demo-side .ds-foot svg{width:16px;height:16px;color:#4ade80;flex:none}
+      .demo-note{text-align:center;color:var(--muted-2);font-size:.84rem;margin-top:16px}
+
+      /* ---------- flow steps ---------- */
+      .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:48px}
+      @media(max-width:860px){.flow{grid-template-columns:1fr;gap:26px}}
+      .flow .step{border-top:1px solid var(--line-strong);padding-top:20px}
+      .flow .step .n{font-family:var(--font-d);color:var(--pink);font-size:.85rem;font-weight:700}
+      .flow .step h3{font-size:1.3rem;margin:10px 0 8px}
+      .flow .step p{color:var(--muted);font-size:.97rem}
+      .scen-list{display:grid;gap:0;margin-top:8px}
+      .scen-list .row{display:flex;gap:18px;align-items:flex-start;padding:22px 2px;border-bottom:1px solid var(--line)}
+      .scen-list .row:first-child{border-top:1px solid var(--line)}
+      .scen-list .n{font-family:var(--font-d);color:var(--pink);font-size:.82rem;font-weight:700;padding-top:3px}
+      .scen-list h3{font-size:1.12rem}
+      .scen-list p{color:var(--muted);font-size:.94rem;margin-top:3px}
+      .scen-list svg{width:19px;height:19px;color:#4ade80;margin-left:auto;flex:none;margin-top:4px}
+
+      /* ---------- manifesto ---------- */
+      .manifesto{padding:130px 0 20px}
+      .manifesto .m-open{font-family:var(--font-d);font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:600;color:var(--muted);line-height:1.3;letter-spacing:-.01em}
+      .manifesto .m-open strong{color:var(--text);font-weight:800}
+      .manifesto .m-body{margin-top:44px;display:grid;gap:26px;max-width:56rem}
+      .manifesto .m-body p{font-family:var(--font-d);font-size:clamp(1.35rem,2.8vw,2.05rem);font-weight:600;line-height:1.35;letter-spacing:-.01em}
+      .manifesto .m-body p span{color:var(--muted);font-weight:500}
+      .signature{margin-top:52px;display:flex;align-items:center;gap:16px}
+      .signature .sig-name{font-family:Georgia,serif;font-style:italic;font-size:1.7rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .signature small{color:var(--muted-2);font-size:.85rem;line-height:1.45}
+      .signature .sig-line{width:52px;height:1px;background:var(--grad)}
+
+      /* ---------- faq ---------- */
+      .faq{max-width:820px;margin-top:40px;display:grid;gap:12px}
+      .faq details{border:1px solid var(--line);border-radius:16px;background:rgba(201,167,235,.04);overflow:hidden}
+      .faq summary{
+        list-style:none;cursor:pointer;padding:20px 22px;font-family:var(--font-d);font-weight:600;font-size:1.02rem;
+        display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary .plus{font-size:1.35rem;color:var(--pink);font-weight:400;transition:transform .3s ease;flex:none}
+      .faq details[open ] summary .plus{transform:rotate(45deg)}
+      .faq details p{padding:0 22px 20px;color:var(--muted);font-size:.97rem}
+
+      /* ---------- final ---------- */
+      .final{padding:120px 0 30px;text-align:left}
+      .final h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:800;max-width:22ch}
+      .final .palco{
+        margin-top:34px;font-family:Georgia,serif;font-style:italic;font-size:clamp(1.4rem,3vw,2rem);
+        background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .final .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+      footer.site{border-top:1px solid var(--line);margin-top:90px;padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;color:var(--muted-2);font-size:.86rem}
+      .foot b{color:var(--muted);font-family:var(--font-d)}
+
+      /* ---------- floating pill ---------- */
+      .float-pill{
+        position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;
+        display:flex;align-items:center;gap:11px;background:rgba(30,18,51,.92);border:1px solid var(--line-strong);
+        border-radius:999px;padding:9px 18px 9px 9px;color:var(--text);font-family:var(--font-d);font-weight:600;font-size:.9rem;
+        box-shadow:0 20px 44px -16px rgba(0,0,0,.8);backdrop-filter:blur(8px);min-height:52px;transition:transform .25s ease;
+      }
+      .float-pill:hover{transform:translateY(-2px)}
+      .float-pill .g-avatar{width:34px;height:34px;border-radius:50%}
+      .float-pill svg{width:16px;height:16px;color:var(--rose)}
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .reveal{transform:none;transition:none}
+        .marquee-track{animation:none}
+        .msg{animation:none}
+        .typing i{animation:none}
+        *{transition-duration:.01ms !important}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#topo" aria-label="Gaby AI — início">
+          <span class="g-mark">g</span>
+          <span>gaby<em>ai</em></span>
+        </a>
+        <nav class="nav-links" aria-label="Seções da página">
+          <a href="#experiencia">A experiência</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#faq">Perguntas</a>
+        </nav>
+        <a class="btn btn-grad" href="#demo"><span class="cta-full">Testar demonstração guiada</span><span class="cta-short">Testar demo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="reveal in">
+            <p class="kicker">Inteligência para quem faz marketing</p>
+            <h1>Do briefing<br />à estratégia.<br /><span class="grad-text">Com clareza.</span></h1>
+            <p class="lead">A <strong>Gaby</strong> é a especialista em <strong>planejamento de tráfego pago</strong> criada pelo PH — a mesma Gaby do Núcleo da NexoPH. Explore como uma conversa guiada organiza <strong>oferta, público e objetivo</strong> antes de planejar campanhas. Respostas preparadas, sem IA ao vivo.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-grad" href="#demo">Testar demonstração guiada
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-wa" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20Pedro!%20Quero%20a%20Gaby%20planejando%20o%20tr%C3%A1fego%20da%20minha%20empresa.%20Pode%20me%20mostrar%20como%20funciona%3F" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+                Quero a Gaby no meu tráfego
+              </a>
+            </div>
+            <p class="hero-proof">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Conversa guiada, sem IA ao vivo, cadastro ou cobrança.
+            </p>
+          </div>
+
+          <div class="orb-panel reveal in" aria-label="Painel visual da Gaby com conversa de exemplo">
+            <div class="orb-panel-top">
+              <span class="tag">GABY / AI</span>
+              <span class="chip-concept"><i></i>VISUAL CONCEITUAL</span>
+            </div>
+            <div class="orb-stage">
+              <canvas id="orb" aria-hidden="true"></canvas>
+              <div class="float-card fc-1" aria-hidden="true">
+                <span class="fc-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Contexto</span>
+                <p class="fc-t">Conecte as ideias.</p>
+                <span class="fc-bars"><i style="width:34px;background:#9d6bf5"></i><i style="width:26px;background:#e563a8"></i><i style="width:20px;background:#5b437f"></i></span>
+              </div>
+              <div class="float-card fc-2" aria-hidden="true">
+                <span class="fc-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Estratégia</span>
+                <p class="fc-t">Uma direção clara.</p>
+                <span class="fc-line"><i class="on"></i><b></b><i class="on"></i><b></b><i></i></span>
+              </div>
+              <div class="float-card fc-3" aria-hidden="true">
+                <span class="fc-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4"/><path d="M14 4h6v6"/></svg>Próximo passo</span>
+                <p class="fc-t">Comece a conversa</p>
+              </div>
+            </div>
+            <div class="mini-chat">
+              <p class="mc-k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.2L20 10l-5.9 1.8L12 18l-2.1-6.2L4 10l5.9-1.8z"/></svg>Uma conversa pode mudar o ponto de partida</p>
+              <p class="mc-q">“Por onde eu começo a estratégia desse cliente?”</p>
+              <div class="mc-a">
+                <span class="g-avatar" aria-hidden="true">g</span>
+                <p>Vamos começar pelo contexto. O que esse negócio vende e o que você quer alcançar?</p>
+              </div>
+              <button class="mc-open" type="button" data-scrollto="#demo">Abrir conversa guiada
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="orb-foot">
+              <span>MENOS RUÍDO. MAIS DIREÇÃO.</span>
+              <button class="pause-btn" id="orbPause" type="button" aria-pressed="false">Pausar animação</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track" id="marqueeTrack">
+            <span>Estratégia <b>✦</b></span><span>Clientes <b>✦</b></span><span>Campanhas <b>✦</b></span><span>Aprendizado <b>✦</b></span><span>Clareza <b>✦</b></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 01 PROBLEMA ================= -->
+      <section class="blk" id="experiencia">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="kicker">01 / A informação existe. Falta conectar.</p>
+            <h2 class="big-lines" style="margin-top:18px">
+              <span>Mais abas abertas.</span>
+              <span>Mais ideias soltas.</span>
+              <span class="grad-text">Menos direção.</span>
+            </h2>
+          </div>
+          <div class="body-copy reveal">
+            <p><strong>O problema não é falta de informação. É transformar tudo isso em uma decisão.</strong></p>
+            <p>O briefing está na conversa. A ideia, nas notas. O plano, para depois. A Gaby propõe um ponto de encontro: o contexto do negócio no centro do seu raciocínio — antes de qualquer anúncio ir ao ar.</p>
+            <p><a class="text-link" href="#fluxo">Veja o que muda
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 02 STORY ================= -->
+      <section class="story" id="story" aria-label="Do ruído à direção: como a Gaby conecta o contexto">
+        <div class="story-sticky">
+          <div class="wrap">
+            <div class="story-grid">
+              <div>
+                <p class="kicker">02 / Do ruído à direção</p>
+                <h2 class="big-lines" style="margin-top:18px">
+                  <span>Junte as peças.</span>
+                  <span style="color:var(--lilac)">Encontre o</span>
+                  <span class="grad-text">próximo movimento.</span>
+                </h2>
+                <p style="color:var(--muted);margin-top:18px;max-width:24rem">Role e acompanhe: o que estava espalhado vira uma sequência para pensar.</p>
+                <ul class="story-steps">
+                  <li id="stepCtx"><i></i>01 · Contexto</li>
+                  <li id="stepCon"><i></i>02 · Conexão</li>
+                  <li id="stepDir"><i></i>03 · Direção</li>
+                </ul>
+                <p class="note" style="margin-top:22px">Visualização conceitual do fluxo.</p>
+              </div>
+              <div class="stage" id="stage">
+                <div class="stage-head">
+                  <span class="g-avatar" aria-hidden="true">g</span>
+                  <div class="sh-t"><small>SEU CONTEXTO</small><b>Um ponto de partida.</b></div>
+                </div>
+                <article class="piece" style="--top:98px;--drop:34px;--tilt:-6deg">
+                  <p class="p-k">01 / OFERTA</p>
+                  <h3>O que esse negócio resolve?</h3>
+                  <p>Comece pelo valor da entrega.</p>
+                </article>
+                <article class="piece" style="--top:228px;--drop:62px;--tilt:5deg">
+                  <p class="p-k">02 / PÚBLICO</p>
+                  <h3>Para quem isso importa?</h3>
+                  <p>Conecte a mensagem à necessidade.</p>
+                </article>
+                <article class="piece" style="--top:358px;--drop:90px;--tilt:-4deg">
+                  <p class="p-k">03 / OBJETIVO</p>
+                  <h3>Qual é a prioridade agora?</h3>
+                  <p>Escolha o que precisa avançar.</p>
+                </article>
+                <div class="piece-result" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#ffd7e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  <div><small>CONTEXTO CONECTADO</small><b>Agora, uma hipótese para testar.</b></div>
+                </div>
+                <div class="stage-bar" aria-hidden="true"><i></i></div>
+                <div class="stage-foot"><span>INFORMAÇÃO → RACIOCÍNIO → AÇÃO</span><span id="stagePct">0%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TOGGLE ================= -->
+      <section class="blk" id="fluxo" style="padding-top:40px">
+        <div class="wrap">
+          <div class="sec-head reveal" style="margin:0 auto;text-align:center;max-width:40rem">
+            <p class="kicker" style="justify-content:center">A mesma rotina. Outro ponto de partida.</p>
+            <h2>Sinta a diferença.</h2>
+            <p>Alterne a perspectiva e veja como o contexto muda a próxima pergunta.</p>
+          </div>
+          <div class="toggle-wrap reveal">
+            <div class="toggle" role="group" aria-label="Alternar perspectiva">
+              <button type="button" id="btnSpread" aria-pressed="false">Tudo espalhado</button>
+              <button type="button" id="btnDirected" aria-pressed="true">Com direção
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="persp reveal" id="perspPanel">
+            <div>
+              <p class="p-k" id="perspK">CONTEXTO PRIMEIRO</p>
+              <blockquote id="perspQuote">“O que precisamos entender antes de anunciar?”</blockquote>
+            </div>
+            <ul id="perspList">
+              <li><b>01</b><span>Oferta e público na mesma conversa.</span></li>
+              <li><b>02</b><span>Hipóteses com um motivo para existir.</span></li>
+              <li><b>03</b><span>Uma prioridade para o próximo passo.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 03 PAINÉIS ================= -->
+      <section class="blk">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">03 / Seu raciocínio, em movimento</p>
+            <h2>Espaço para pensar.<br /><span style="color:var(--lilac)">Estrutura para avançar.</span></h2>
+          </div>
+          <div class="feat-grid">
+            <article class="feat tall reveal">
+              <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+              <p class="f-k">PENSE ANTES DE APERTAR “PUBLICAR”</p>
+              <h3>Estratégia começa com as perguntas <span class="grad-text">certas.</span></h3>
+              <p>Organize oferta, público e objetivo. Construa hipóteses com contexto, em vez de partir direto para o anúncio.</p>
+              <p><a class="text-link" href="#demo">Explorar diagnóstico
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+              <div class="flow-chips" aria-hidden="true">
+                <span class="fc">Negócio</span><span class="arr">→</span><span class="fc">Público</span><span class="arr">→</span><span class="fc">Hipótese</span>
+              </div>
+            </article>
+            <article class="feat reveal">
+              <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+              <p class="f-k">CONTEXTO QUE CONECTA</p>
+              <h3>O cliente não é só uma campanha.</h3>
+              <p>Enxergue o relacionamento, o planejamento e as pendências dentro da mesma operação.</p>
+              <div class="mini-stack" aria-hidden="true">
+                <div><span class="row-l"><i></i>Contexto do negócio</span><small>01</small></div>
+                <div><span class="row-l"><i style="background:var(--violet)"></i>Plano de trabalho</span><small>02</small></div>
+                <div><span class="row-l"><i style="background:var(--lilac)"></i>Próximas decisões</span><small>03</small></div>
+              </div>
+            </article>
+            <article class="feat reveal">
+              <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+              <p class="f-k">CLAREZA PARA EVOLUIR</p>
+              <h3>Uma conversa.<br />Um caminho mais claro.</h3>
+              <p>Use diagnóstico, revisão e estudo para desenvolver seu raciocínio de marketing.</p>
+              <p><a class="text-link" href="#demo">Quero aprender com a Gaby
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+            </article>
+            <article class="feat feat-wide reveal">
+              <div style="flex:1;min-width:min(420px,100%)">
+                <p class="f-k">DA CONVERSA PARA A SUA ROTINA</p>
+                <h3 style="margin-top:12px">Leve a clareza com você.</h3>
+                <p style="margin-top:10px">Monte e baixe seu briefing nesta demonstração. Um ponto de partida que continua com você depois de fechar a página.</p>
+                <p style="margin-top:8px"><a class="text-link" href="#demo">Quero montar meu briefing
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+              </div>
+              <div class="brief-mock" aria-hidden="true">
+                <small>GABY / BRIEFING</small>
+                <b>Seu próximo movimento.</b>
+                <i style="width:88%"></i><i style="width:70%"></i><i style="width:78%"></i>
+                <p class="dl">↓ .txt</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 04 DEMO ================= -->
+      <section class="blk" id="demo">
+        <div class="wrap">
+          <div class="split" style="align-items:end">
+            <div class="reveal">
+              <p class="kicker">04 / Experimente o raciocínio</p>
+              <h2 class="big-lines" style="margin-top:16px"><span>De “e agora?”</span><span>para <span class="grad-text">“vamos por aqui”.</span></span></h2>
+            </div>
+            <p class="reveal" style="color:var(--muted)">Escolha um cenário e explore como uma conversa pode organizar o próximo passo. No fim, a conversa vira um briefing que você pode baixar.</p>
+          </div>
+
+          <div class="demo-shell reveal">
+            <div class="demo-tabs" role="tablist" aria-label="Cenários da demonstração">
+              <button type="button" role="tab" data-scenario="diagnostico" aria-selected="true"><small>01</small> Diagnóstico</button>
+              <button type="button" role="tab" data-scenario="planejamento" aria-selected="false"><small>02</small> Planejamento</button>
+              <button type="button" role="tab" data-scenario="revisao" aria-selected="false"><small>03</small> Revisão</button>
+            </div>
+            <div class="demo-grid">
+              <div class="chat">
+                <div class="chat-head">
+                  <div class="ch-l">
+                    <span class="g-avatar" aria-hidden="true">g</span>
+                    <div>Gaby AI<small id="chatSub">Um negócio. Um ponto de partida.</small></div>
+                  </div>
+                  <span class="badge-demo">DEMONSTRAÇÃO</span>
+                </div>
+                <div class="msgs" id="msgs" aria-live="polite"></div>
+                <div class="chips" id="chips"></div>
+                <form class="chat-form" id="chatForm">
+                  <input id="chatInput" type="text" autocomplete="off" placeholder="Agora, traga o contexto do seu negócio..." aria-label="Escreva o contexto do seu negócio" />
+                  <button type="submit" aria-label="Enviar mensagem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </form>
+              </div>
+              <aside class="demo-side">
+                <p class="ds-k">O QUE ESSA CONVERSA ORGANIZA</p>
+                <h3 id="sideTitle">O briefing vem antes do orçamento.</h3>
+                <p id="sideText">Transforme uma intenção genérica em perguntas concretas sobre o negócio.</p>
+                <div class="ds-foot">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>As decisões continuam com você.</span>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <p class="demo-note">Exemplo de interação para apresentar o conceito. As respostas desta página são guiadas, sem conexão com uma IA ao vivo — e nada do que você digita sai desta página.</p>
+        </div>
+      </section>
+
+      <!-- ================= 05 FLUXO ================= -->
+      <section class="blk" id="como-funciona">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">05 / O seu fluxo, com mais clareza</p>
+            <h2>Uma boa estratégia<br />não nasce do acaso.</h2>
+          </div>
+          <div class="flow">
+            <div class="step reveal">
+              <p class="n">01</p>
+              <h3>Traga o contexto</h3>
+              <p>Comece pela realidade do negócio, pela oferta e pelo objetivo do trabalho.</p>
+            </div>
+            <div class="step reveal">
+              <p class="n">02</p>
+              <h3>Construa o raciocínio</h3>
+              <p>Explore público, mensagens, hipóteses e critérios para avaliar a estratégia.</p>
+            </div>
+            <div class="step reveal">
+              <p class="n">03</p>
+              <h3>Escolha o próximo passo</h3>
+              <p>Revise o que faz sentido e leve um plano mais claro para a sua operação.</p>
+            </div>
+          </div>
+
+          <div class="split" style="margin-top:84px">
+            <div class="reveal">
+              <p class="kicker">Veja antes de decidir</p>
+              <h2 class="big-lines" style="margin-top:16px;font-size:clamp(1.8rem,3.4vw,2.6rem)"><span>Explore os cenários.</span><span style="color:var(--lilac)">Avalie se fazem sentido.</span></h2>
+              <p style="color:var(--muted);margin-top:16px;max-width:26rem">Veja exemplos guiados de diagnóstico, planejamento e revisão de anúncios. Eles apresentam o conceito da Gaby; não são análises de campanhas reais nem resultados de clientes.</p>
+              <p style="margin-top:14px"><a class="btn btn-grad" href="#demo">Ver a apresentação
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></p>
+            </div>
+            <div class="scen-list reveal">
+              <div class="row">
+                <span class="n">01</span>
+                <div><h3>Perguntas de diagnóstico</h3><p>Oferta, público e objetivo como ponto de partida.</p></div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="row">
+                <span class="n">02</span>
+                <div><h3>Hipóteses para planejamento</h3><p>Organize o raciocínio antes de escolher uma direção.</p></div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="row">
+                <span class="n">03</span>
+                <div><h3>Pontos para revisar no anúncio</h3><p>Promessa, público, criativo e destino da mensagem.</p></div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MANIFESTO ================= -->
+      <section class="manifesto">
+        <div class="wrap">
+          <p class="m-open reveal">Tem gente que entrega uma campanha.<br /><strong>Eu entrego um plano.</strong></p>
+          <div class="m-body">
+            <p class="reveal">Não entrego anúncio solto, entrego direção: <span>cada real sabendo para onde vai e por quê.</span></p>
+            <p class="reveal">Não entrego achismo, entrego estratégia <span>de tráfego pensada para o seu negócio — a sua oferta, o seu público e o seu momento, organizados antes do primeiro anúncio.</span></p>
+            <p class="reveal">Quem anuncia sem plano <span>compra cliques e torce. Quem anuncia com a Gaby sabe o que está testando, por que está testando e qual é o próximo movimento.</span></p>
+          </div>
+          <div class="signature reveal">
+            <span class="sig-line" aria-hidden="true"></span>
+            <span class="sig-name">Pedro Henrique</span>
+            <small>Criador da Gaby AI<br />e da NexoPH</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 06 PRÓXIMO MOVIMENTO / FAQ ================= -->
+      <section class="blk" id="faq">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">06 / Para seguir com clareza</p>
+            <h2>Antes de seguir,<br /><span style="color:var(--lilac)">vamos esclarecer.</span></h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>O que é a Gaby AI?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>A Gaby AI é um ambiente de trabalho para organizar o contexto de negócios, clientes e campanhas. Sua proposta combina conversa, diagnóstico, planejamento, revisão de anúncios e aprendizado para a rotina de marketing. Ela também faz parte do Núcleo da NexoPH, como a especialista em planejamento de tráfego pago.</p>
+            </details>
+            <details>
+              <summary>Para quem essa experiência foi pensada?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>Para gestores de tráfego, profissionais de marketing e donos de negócio que precisam organizar estratégias e o relacionamento com clientes. O melhor ponto de partida depende do seu objetivo e do contexto do negócio.</p>
+            </details>
+            <details>
+              <summary>Posso conversar com a Gaby nesta página?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>Sim. Esta página oferece uma conversa guiada com respostas preparadas para apresentar o conceito. Ela não está conectada a uma IA ao vivo. Você pode copiar ou baixar um briefing para continuar o planejamento.</p>
+            </details>
+            <details>
+              <summary>A Gaby publica campanhas automaticamente?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>Esta landing page não executa ações externas. No ambiente da Gaby, funcionalidades e integrações dependem da configuração disponível. Planejamento e revisão não devem ser confundidos com publicação automática.</p>
+            </details>
+            <details>
+              <summary>Existem planos ou preços definidos aqui?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>Não há compra ou assinatura nesta apresentação. Preços, condições comerciais e disponibilidade são conversados direto com o Pedro, conforme o seu negócio e o momento da sua operação.</p>
+            </details>
+            <details>
+              <summary>Como levo a Gaby para o tráfego da minha empresa?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>Chame o Pedro no WhatsApp e peça a Gaby para o tráfego da sua empresa. Ele mostra como a Gaby se encaixa na sua operação e quais são os próximos passos.</p>
+            </details>
+            <details>
+              <summary>Como funciona a privacidade nesta demonstração?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>O texto que você digita na conversa guiada fica na memória desta página e não é enviado a provedores de IA nem salvo em banco de dados. Não compartilhe informações sensíveis. Você pode copiar ou baixar seu briefing no próprio dispositivo.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FINAL ================= -->
+      <section class="final">
+        <div class="wrap">
+          <p class="kicker reveal">Seu próximo movimento</p>
+          <h2 class="reveal" style="margin-top:18px">Seu próximo plano não precisa começar <span class="grad-text">do zero.</span></h2>
+          <p class="reveal" style="color:var(--muted);margin-top:18px;max-width:34rem">Em vez de partir de uma ferramenta, comece pela necessidade da sua operação. Faça a demonstração, monte seu briefing — e, quando quiser a Gaby planejando de verdade o tráfego da sua empresa, o Pedro está a uma conversa de distância.</p>
+          <p class="palco reveal">O palco é seu. Agora é só entrar e anunciar.</p>
+          <div class="ctas reveal">
+            <a class="btn btn-wa" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20Pedro!%20Quero%20a%20Gaby%20planejando%20o%20tr%C3%A1fego%20da%20minha%20empresa.%20Pode%20me%20mostrar%20como%20funciona%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+              Quero a Gaby no meu tráfego
+            </a>
+            <a class="btn btn-ghost" href="#demo">Refazer a demonstração</a>
+          </div>
+          <p class="note reveal" style="margin-top:20px">Menos ruído. Mais direção. · A próxima grande ideia começa com uma pergunta melhor.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap foot">
+        <span><b>Gaby AI</b> — criada pelo PH · parte do Núcleo da NexoPH</span>
+        <span>Demonstração guiada com respostas preparadas · sem IA ao vivo</span>
+      </div>
+    </footer>
+
+    <button class="float-pill" type="button" data-scrollto="#demo" aria-label="Ir para a demonstração: qual é o seu próximo passo?">
+      <span class="g-avatar" aria-hidden="true">g</span>
+      Qual é o seu próximo passo?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    </button>
+
+    <script>
+    (function(){
+      "use strict";
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- scroll-to helpers ---------- */
+      document.querySelectorAll("[data-scrollto]").forEach(function(el){
+        el.addEventListener("click", function(){
+          var t = document.querySelector(el.getAttribute("data-scrollto"));
+          if(t) t.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+        });
+      });
+
+      /* ---------- reveal on scroll ---------- */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+      function revealCheck(){
+        var limit = window.innerHeight * 0.94;
+        for(var i = revealEls.length - 1; i >= 0; i--){
+          if(revealEls[i].getBoundingClientRect().top < limit){
+            revealEls[i].classList.add("in");
+            revealEls.splice(i, 1);
+          }
+        }
+      }
+      if(reduced){ revealEls.forEach(function(el){ el.classList.add("in"); }); revealEls = []; }
+      else {
+        revealCheck();
+        window.addEventListener("scroll", function(){ window.requestAnimationFrame(revealCheck); }, {passive:true});
+        window.addEventListener("resize", revealCheck);
+        setTimeout(revealCheck, 1200);
+        /* liberação total: nada fica deslocado depois de alguns segundos */
+        setTimeout(function(){
+          revealEls.forEach(function(el){ el.classList.add("in"); });
+          revealEls = [];
+        }, 3000);
+      }
+
+      /* ---------- marquee: duplicate content for the loop ---------- */
+      var track = document.getElementById("marqueeTrack");
+      if(track){ track.innerHTML += track.innerHTML; track.innerHTML += track.innerHTML; }
+
+      /* ============================================================
+         ORB — esfera de pontos lilás/rosa com profundidade.
+         Parada/ouvindo: círculo perfeito. Pensando: deforma orgânico.
+         ============================================================ */
+      var canvas = document.getElementById("orb");
+      var orbEnergy = 0, orbTarget = 0, orbPaused = false;
+      window.gabyOrbThink = function(ms){
+        orbTarget = 1;
+        setTimeout(function(){ orbTarget = 0; }, ms || 1600);
+      };
+      if(canvas){
+        var ctx = canvas.getContext("2d");
+        var N = 620, pts = [], i, phi, y, r;
+        for(i=0;i<N;i++){
+          y = 1 - (i/(N-1))*2;
+          r = Math.sqrt(Math.max(0, 1 - y*y));
+          phi = i * 2.399963; /* ângulo dourado */
+          pts.push({x: Math.cos(phi)*r, y: y, z: Math.sin(phi)*r, ph: Math.random()*Math.PI*2});
+        }
+        var W=0, H=0, dpr = Math.min(window.devicePixelRatio||1, 2);
+        function sizeOrb(){
+          var rect = canvas.getBoundingClientRect();
+          W = rect.width; H = rect.height;
+          canvas.width = W*dpr; canvas.height = H*dpr;
+          ctx.setTransform(dpr,0,0,dpr,0,0);
+        }
+        sizeOrb();
+        window.addEventListener("resize", sizeOrb);
+        var t0 = performance.now();
+        function mixColor(a, b, k){ return [Math.round(a[0]+(b[0]-a[0])*k), Math.round(a[1]+(b[1]-a[1])*k), Math.round(a[2]+(b[2]-a[2])*k)]; }
+        var C_LILAC=[176,140,255], C_PINK=[242,112,171], C_ROSE=[251,143,171];
+        function drawOrb(now){
+          var t = (now - t0)/1000;
+          orbEnergy += (orbTarget - orbEnergy)*0.045;
+          ctx.clearRect(0,0,W,H);
+          var cx = W/2, cy = H/2, R = Math.min(W,H)*0.335;
+          /* halo suave */
+          var halo = ctx.createRadialGradient(cx,cy,R*0.2,cx,cy,R*1.55);
+          halo.addColorStop(0,"rgba(157,107,245,"+(0.16+orbEnergy*0.10)+")");
+          halo.addColorStop(0.6,"rgba(242,112,171,0.07)");
+          halo.addColorStop(1,"rgba(242,112,171,0)");
+          ctx.fillStyle = halo;
+          ctx.fillRect(0,0,W,H);
+          var rotY = t*0.16, rotX = Math.sin(t*0.11)*0.28;
+          var cosY=Math.cos(rotY), sinY=Math.sin(rotY), cosX=Math.cos(rotX), sinX=Math.sin(rotX);
+          var arr = [];
+          for(var j=0;j<N;j++){
+            var p = pts[j];
+            var def = 1 + orbEnergy*0.075*Math.sin(p.ph + t*2.6 + p.y*3.1);
+            var x = p.x*def, yy = p.y*def, z = p.z*def;
+            var x1 = x*cosY + z*sinY, z1 = -x*sinY + z*cosY;
+            var y2 = yy*cosX - z1*sinX, z2 = yy*sinX + z1*cosX;
+            var persp = 1/(1 - z2*0.32);
+            arr.push({sx: cx + x1*R*persp, sy: cy + y2*R*persp, z: z2, s: persp});
+          }
+          arr.sort(function(a,b){ return a.z - b.z; });
+          for(var k=0;k<arr.length;k++){
+            var q = arr[k];
+            var depth = (q.z+1)/2; /* 0 trás, 1 frente */
+            var col = depth < .5 ? mixColor(C_LILAC, C_PINK, depth*2) : mixColor(C_PINK, C_ROSE, (depth-.5)*2);
+            var alpha = 0.14 + depth*0.8;
+            var size = (0.7 + depth*1.7) * q.s;
+            ctx.beginPath();
+            ctx.arc(q.sx, q.sy, size, 0, Math.PI*2);
+            ctx.fillStyle = "rgba("+col[0]+","+col[1]+","+col[2]+","+alpha.toFixed(3)+")";
+            ctx.fill();
+          }
+          if(!orbPaused && !reduced){ requestAnimationFrame(drawOrb); }
+        }
+        requestAnimationFrame(drawOrb);
+        var pauseBtn = document.getElementById("orbPause");
+        if(pauseBtn){
+          pauseBtn.addEventListener("click", function(){
+            orbPaused = !orbPaused;
+            pauseBtn.textContent = orbPaused ? "Retomar animação" : "Pausar animação";
+            pauseBtn.setAttribute("aria-pressed", orbPaused ? "true" : "false");
+            if(!orbPaused && !reduced){ t0 = performance.now() - 1000; requestAnimationFrame(drawOrb); }
+          });
+        }
+        /* ciclo de "escuta" no hero: deforma de leve em intervalos */
+        if(!reduced){
+          setInterval(function(){ if(!orbPaused && document.visibilityState === "visible"){ window.gabyOrbThink(1500); } }, 7000);
+        }
+      }
+
+      /* ============================================================
+         STORY — peças se alinhando com a rolagem
+         ============================================================ */
+      var story = document.getElementById("story");
+      var stage = document.getElementById("stage");
+      var pct = document.getElementById("stagePct");
+      var steps = [document.getElementById("stepCtx"), document.getElementById("stepCon"), document.getElementById("stepDir")];
+      function storyProgress(){
+        if(!story || !stage) return;
+        if(window.innerWidth <= 900){ stage.style.setProperty("--p", 1); if(pct) pct.textContent = "100%"; steps.forEach(function(s){ if(s) s.classList.add("on"); }); return; }
+        var rect = story.getBoundingClientRect();
+        var total = story.offsetHeight - window.innerHeight;
+        var p = total > 0 ? Math.min(1, Math.max(0, -rect.top/total)) : 1;
+        stage.style.setProperty("--p", p.toFixed(3));
+        if(pct) pct.textContent = Math.round(p*100) + "%";
+        var active = p < .38 ? 0 : (p < .78 ? 1 : 2);
+        steps.forEach(function(s, idx){ if(s) s.classList.toggle("on", idx <= active); });
+      }
+      var ticking = false;
+      window.addEventListener("scroll", function(){
+        if(!ticking){ ticking = true; requestAnimationFrame(function(){ storyProgress(); ticking = false; }); }
+      }, {passive:true});
+      window.addEventListener("resize", storyProgress);
+      storyProgress();
+
+      /* ============================================================
+         TOGGLE — tudo espalhado / com direção
+         ============================================================ */
+      var btnSpread = document.getElementById("btnSpread");
+      var btnDirected = document.getElementById("btnDirected");
+      var perspK = document.getElementById("perspK");
+      var perspQuote = document.getElementById("perspQuote");
+      var perspList = document.getElementById("perspList");
+      var VIEWS = {
+        spread: {
+          k: "QUANDO TUDO ESTÁ ESPALHADO",
+          q: "“Por onde eu começo mesmo?”",
+          items: ["Briefing em uma aba, plano em outra.", "Ideias soltas, sem uma ordem para testar.", "A decisão fica para depois — de novo."]
+        },
+        directed: {
+          k: "CONTEXTO PRIMEIRO",
+          q: "“O que precisamos entender antes de anunciar?”",
+          items: ["Oferta e público na mesma conversa.", "Hipóteses com um motivo para existir.", "Uma prioridade para o próximo passo."]
+        }
+      };
+      function setView(name){
+        var v = VIEWS[name];
+        perspK.textContent = v.k;
+        perspQuote.textContent = v.q;
+        perspList.innerHTML = v.items.map(function(it, idx){
+          return "<li><b>0"+(idx+1)+"</b><span>"+it+"</span></li>";
+        }).join("");
+        btnSpread.setAttribute("aria-pressed", name === "spread" ? "true" : "false");
+        btnDirected.setAttribute("aria-pressed", name === "directed" ? "true" : "false");
+      }
+      if(btnSpread && btnDirected){
+        btnSpread.addEventListener("click", function(){ setView("spread"); });
+        btnDirected.addEventListener("click", function(){ setView("directed"); });
+      }
+
+      /* ============================================================
+         DEMO — conversa guiada com cenários e briefing
+         ============================================================ */
+      var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      var SCENARIOS = {
+        diagnostico: {
+          sub: "Um negócio. Um ponto de partida.",
+          sideTitle: "O briefing vem antes do orçamento.",
+          sideText: "Transforme uma intenção genérica em perguntas concretas sobre o negócio.",
+          label: "Diagnóstico",
+          nodes: [
+            { user: "Quero começar a estratégia de um negócio de serviços. Por onde eu começo?" },
+            { gaby: "Antes de pensar no anúncio, vamos entender a oferta. Quem compra, qual problema é resolvido e qual resultado esse cliente está buscando?",
+              checks: ["Descreva a oferta principal", "Identifique quem precisa dessa solução", "Defina o objetivo do trabalho"] },
+            { ask: { key: "Formato", q: "Como esse negócio atende hoje?",
+              options: [
+                { label: "Atendimento local", reply: "Negócio local muda o ponto de partida: a região e a intenção de quem já procura esse serviço perto de você entram no centro do plano — antes de qualquer verba." },
+                { label: "Atendimento online", reply: "No online, a conversa muda: a oferta precisa ficar clara em poucos segundos, porque o público compara você com todo mundo ao mesmo tempo." },
+                { label: "Os dois formatos", reply: "Então o plano precisa separar as frentes: o que é busca local de um lado, e a oferta online do outro — cada uma com a sua mensagem." }
+              ] } },
+            { ask: { key: "Objetivo", q: "E qual é a prioridade agora?",
+              options: [
+                { label: "Gerar conversas", reply: "Perfeito. Com o objetivo em gerar conversas, a hipótese nasce assim: mensagem direta para a dor certa, com um destino que facilita o primeiro contato." },
+                { label: "Vender mais", reply: "Com o objetivo em vender, a ordem é: oferta clara, público que já sente a necessidade e uma página que sustenta a promessa do anúncio." },
+                { label: "Ser mais conhecido", reply: "Reconhecimento também se planeja: constância de mensagem para o público certo, medindo se as pessoas certas estão vendo — não só quantas." }
+              ] } },
+            { briefing: true,
+              hypothesis: "Começar entendendo oferta e público antes de definir verba e canal — e testar uma hipótese por vez." }
+          ]
+        },
+        planejamento: {
+          sub: "Da intenção à sequência.",
+          sideTitle: "Um plano, não uma pilha de palpites.",
+          sideText: "Organize a sequência do que testar antes de escolher onde investir.",
+          label: "Planejamento",
+          nodes: [
+            { user: "Já anuncio de vez em quando, mas sem um plano claro. Como eu organizo isso?" },
+            { gaby: "Planejamento é transformar intenção em sequência: o que testar primeiro, com qual mensagem, para quem — e como você vai saber se funcionou.",
+              checks: ["Defina a ordem dos testes", "Uma mensagem por hipótese", "Escolha o critério antes de rodar"] },
+            { ask: { key: "Momento", q: "Em que momento o seu tráfego está hoje?",
+              options: [
+                { label: "Nunca anunciei", reply: "Então a primeira etapa não é o anúncio: é o briefing. Oferta, público e objetivo claros valem mais do que qualquer verba no começo." },
+                { label: "Anuncio sem constância", reply: "Sem constância, cada campanha recomeça do zero. O plano resolve isso com uma sequência fixa de testes e revisões." },
+                { label: "Anuncio toda semana", reply: "Ótimo — com rotina, o plano vira evolução: cada semana testa uma hipótese e a próxima parte do que foi aprendido." }
+              ] } },
+            { ask: { key: "Primeiro teste", q: "O que você quer testar primeiro?",
+              options: [
+                { label: "A mensagem", reply: "Testar a mensagem primeiro é econômico: você descobre o que o público entende e valoriza antes de escalar qualquer coisa." },
+                { label: "O público", reply: "Testar o público primeiro mostra onde a necessidade é mais forte — e a mensagem certa para cada grupo nasce daí." },
+                { label: "A oferta", reply: "Testar a oferta é ir à raiz: às vezes não é o anúncio que está fraco, é a proposta que ainda não está clara." }
+              ] } },
+            { briefing: true,
+              hypothesis: "Rodar os testes em sequência — um aprendizado por vez, com critério definido antes de começar." }
+          ]
+        },
+        revisao: {
+          sub: "Revisar antes de trocar tudo.",
+          sideTitle: "Revisar antes de culpar o orçamento.",
+          sideText: "Quatro pontos para olhar com calma: promessa, público, criativo e destino da mensagem.",
+          label: "Revisão de anúncio",
+          nodes: [
+            { user: "Meu anúncio não está rendendo o que eu esperava. O que eu reviso?" },
+            { gaby: "Antes de trocar tudo — ou de aumentar a verba — revisamos quatro pontos, nesta ordem: promessa, público, criativo e destino da mensagem.",
+              checks: ["A promessa está clara?", "O público é quem sente a necessidade?", "O destino sustenta o que o anúncio promete?"] },
+            { ask: { key: "Ponto de revisão", q: "Qual desses pontos você quer olhar primeiro?",
+              options: [
+                { label: "A promessa", reply: "Na promessa, pergunte: quem lê entende em segundos o que ganha — e por que com você? Promessa vaga gera clique curioso, não cliente." },
+                { label: "O público", reply: "No público, pergunte: quem está vendo sente essa necessidade agora? Alcance grande com a dor errada sai caro." },
+                { label: "O criativo", reply: "No criativo, pergunte: ele para o dedo de quem importa e fala a língua dessa pessoa — ou só é bonito para você?" },
+                { label: "O destino", reply: "No destino, pergunte: a página continua exatamente a conversa que o anúncio começou? Quebra de promessa é onde a venda se perde." }
+              ] } },
+            { ask: { key: "Próximo passo", q: "Depois da revisão, qual é o movimento?",
+              options: [
+                { label: "Ajustar e testar de novo", reply: "Esse é o caminho: um ajuste por vez, para saber o que realmente mudou o jogo." },
+                { label: "Reescrever do zero", reply: "Só reescreva se a base estiver errada. Se a oferta e o público estão certos, ajuste cirúrgico rende mais que recomeço." }
+              ] } },
+            { briefing: true,
+              hypothesis: "Revisar promessa, público, criativo e destino nesta ordem — e ajustar um ponto por vez." }
+          ]
+        }
+      };
+
+      var msgsEl = document.getElementById("msgs");
+      var chipsEl = document.getElementById("chips");
+      var chatSub = document.getElementById("chatSub");
+      var sideTitle = document.getElementById("sideTitle");
+      var sideText = document.getElementById("sideText");
+      var current = "diagnostico";
+      var answers = {};
+      var userContext = "";
+      var busy = false;
+
+      function scrollMsgs(){ msgsEl.scrollTop = msgsEl.scrollHeight; }
+      function addUser(text){
+        var d = document.createElement("div");
+        d.className = "msg user";
+        d.textContent = text;
+        msgsEl.appendChild(d); scrollMsgs();
+      }
+      function addGaby(text, checks){
+        var wrap = document.createElement("div");
+        wrap.className = "msg gaby";
+        var av = document.createElement("span");
+        av.className = "g-avatar"; av.setAttribute("aria-hidden","true"); av.textContent = "g";
+        var bubble = document.createElement("div");
+        bubble.className = "bubble";
+        var who = document.createElement("p");
+        who.className = "who"; who.textContent = "Gaby";
+        var body = document.createElement("p");
+        body.textContent = text;
+        bubble.appendChild(who); bubble.appendChild(body);
+        if(checks && checks.length){
+          var ul = document.createElement("ul");
+          checks.forEach(function(c){
+            var li = document.createElement("li");
+            li.innerHTML = CHECK + "<span></span>";
+            li.querySelector("span").textContent = c;
+            ul.appendChild(li);
+          });
+          bubble.appendChild(ul);
+        }
+        wrap.appendChild(av); wrap.appendChild(bubble);
+        msgsEl.appendChild(wrap); scrollMsgs();
+      }
+      function addTyping(){
+        var wrap = document.createElement("div");
+        wrap.className = "msg gaby"; wrap.id = "typingRow";
+        wrap.innerHTML = '<span class="g-avatar" aria-hidden="true">g</span><div class="bubble"><span class="typing" aria-label="Gaby está respondendo"><i></i><i></i><i></i></span></div>';
+        msgsEl.appendChild(wrap); scrollMsgs();
+      }
+      function removeTyping(){ var t = document.getElementById("typingRow"); if(t) t.remove(); }
+      function gabySay(text, checks, done){
+        busy = true;
+        if(window.gabyOrbThink) window.gabyOrbThink(1400);
+        addTyping();
+        setTimeout(function(){
+          removeTyping();
+          addGaby(text, checks);
+          busy = false;
+          if(done) done();
+        }, reduced ? 60 : 780);
+      }
+      function clearChips(){ chipsEl.innerHTML = ""; }
+
+      function runNodes(nodes, idx){
+        if(idx >= nodes.length) return;
+        var node = nodes[idx];
+        if(node.user){
+          setTimeout(function(){ addUser(node.user); runNodes(nodes, idx+1); }, reduced ? 30 : 350);
+        } else if(node.gaby){
+          gabySay(node.gaby, node.checks, function(){ runNodes(nodes, idx+1); });
+        } else if(node.ask){
+          gabySay(node.ask.q, null, function(){
+            clearChips();
+            node.ask.options.forEach(function(opt){
+              var b = document.createElement("button");
+              b.type = "button"; b.textContent = opt.label;
+              b.addEventListener("click", function(){
+                if(busy) return;
+                answers[node.ask.key] = opt.label;
+                clearChips();
+                addUser(opt.label);
+                gabySay(opt.reply, null, function(){ runNodes(nodes, idx+1); });
+              });
+              chipsEl.appendChild(b);
+            });
+            scrollMsgs();
+          });
+        } else if(node.briefing){
+          showBriefing(node);
+        }
+      }
+
+      function briefingText(){
+        var sc = SCENARIOS[current];
+        var lines = [];
+        lines.push("BRIEFING — GABY AI (demonstração guiada)");
+        lines.push("Cenário: " + sc.label);
+        Object.keys(answers).forEach(function(k){ lines.push(k + ": " + answers[k]); });
+        if(userContext) lines.push("Contexto que você trouxe: " + userContext);
+        lines.push("Hipótese de trabalho: " + lastHypothesis);
+        lines.push("");
+        lines.push("Próximo passo: levar este briefing para a conversa com o PH e transformar em plano.");
+        lines.push("Gerado na demonstração da LP — respostas preparadas, sem IA ao vivo.");
+        return lines.join("\n");
+      }
+      var lastHypothesis = "";
+      function showBriefing(node){
+        lastHypothesis = node.hypothesis;
+        var card = document.createElement("div");
+        card.className = "brief-card";
+        var html = '<p class="b-k">SEU BRIEFING · DEMONSTRAÇÃO</p><h4>Seu próximo movimento, organizado.</h4><dl>';
+        Object.keys(answers).forEach(function(k){
+          html += "<div><dt>"+k.toUpperCase()+"</dt><dd>"+answers[k]+"</dd></div>";
+        });
+        if(userContext) html += "<div><dt>CONTEXTO</dt><dd>"+userContext.replace(/</g,"&lt;")+"</dd></div>";
+        html += "<div><dt>HIPÓTESE</dt><dd>"+node.hypothesis+"</dd></div></dl>";
+        html += '<div class="brief-actions">'
+          + '<button type="button" class="primary" id="dlBrief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Baixar briefing (.txt)</button>'
+          + '<button type="button" id="cpBrief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar briefing</span></button>'
+          + '<button type="button" id="reBrief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Recomeçar</button>'
+          + "</div>";
+        card.innerHTML = html;
+        msgsEl.appendChild(card); scrollMsgs();
+        card.querySelector("#dlBrief").addEventListener("click", function(){
+          var blob = new Blob([briefingText()], {type:"text/plain;charset=utf-8"});
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "briefing-gaby.txt";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 800);
+        });
+        card.querySelector("#cpBrief").addEventListener("click", function(){
+          var btn = this, label = btn.querySelector("span");
+          function ok(){ label.textContent = "Copiado!"; setTimeout(function(){ label.textContent = "Copiar briefing"; }, 1800); }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(briefingText()).then(ok, function(){ fallbackCopy(); ok(); });
+          } else { fallbackCopy(); ok(); }
+          function fallbackCopy(){
+            var ta = document.createElement("textarea");
+            ta.value = briefingText(); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try{ document.execCommand("copy"); }catch(e){}
+            ta.remove();
+          }
+        });
+        card.querySelector("#reBrief").addEventListener("click", function(){ startScenario(current); });
+      }
+
+      function startScenario(name){
+        current = name;
+        answers = {}; userContext = ""; busy = false;
+        var sc = SCENARIOS[name];
+        msgsEl.innerHTML = ""; clearChips();
+        chatSub.textContent = sc.sub;
+        sideTitle.textContent = sc.sideTitle;
+        sideText.textContent = sc.sideText;
+        document.querySelectorAll(".demo-tabs button").forEach(function(b){
+          b.setAttribute("aria-selected", b.getAttribute("data-scenario") === name ? "true" : "false");
+        });
+        runNodes(sc.nodes, 0);
+      }
+      document.querySelectorAll(".demo-tabs button").forEach(function(b){
+        b.addEventListener("click", function(){ startScenario(b.getAttribute("data-scenario")); });
+      });
+
+      /* texto livre: entra no briefing como contexto */
+      var form = document.getElementById("chatForm");
+      var input = document.getElementById("chatInput");
+      form.addEventListener("submit", function(ev){
+        ev.preventDefault();
+        var text = input.value.trim();
+        if(!text || busy) return;
+        input.value = "";
+        addUser(text);
+        userContext = text;
+        gabySay("Anotado — esse contexto entrou no seu briefing. Na demonstração eu sigo o roteiro guiado, mas é exatamente assim que a Gaby trabalha: o contexto do seu negócio no centro, antes de qualquer decisão.", null, null);
+      });
+
+      startScenario("diagnostico");
+    })();
+    </script>
+  </body>
+</html>
